@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>简历网站部署助手</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 800px;
+            width: 100%;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 16px;
+        }
+
+        .steps {
+            margin-bottom: 30px;
+        }
+
+        .step {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-left: 4px solid #667eea;
+            transition: all 0.3s ease;
+        }
+
+        .step:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .step-number {
+            font-size: 24px;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .step-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .step-description {
+            color: #666;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            flex: 1;
+            min-width: 200px;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: #f5f5f5;
+            color: #333;
+        }
+
+        .btn-secondary:hover {
+            background: #e0e0e0;
+        }
+
+        .tips {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 20px;
+            border-radius: 10px;
+            font-size: 14px;
+            color: #856404;
+            line-height: 1.8;
+        }
+
+        .tips h3 {
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .tips ul {
+            margin-left: 20px;
+        }
+
+        .tips li {
+            margin-bottom: 8px;
+        }
+
+        .advantages {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .advantage {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .advantage-icon {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .folder-path {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-family: monospace;
+            font-size: 13px;
+            color: #667eea;
+            word-break: break-all;
+        }
+
+        .success-box {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            display: none;
+        }
+
+        .success-box.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .success-box h3 {
+            color: #155724;
+            margin-bottom: 10px;
+        }
+
+        .success-box p {
+            color: #155724;
+            line-height: 1.6;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 简历网站部署助手</h1>
+        <p class="subtitle">3步将简历部署到云端，永久在线</p>
+
+        <div class="advantages">
+            <div class="advantage">
+                <div class="advantage-icon">🌍</div>
+                <div>永久在线</div>
+            </div>
+            <div class="advantage">
+                <div class="advantage-icon">💰</div>
+                <div>完全免费</div>
+            </div>
+            <div class="advantage">
+                <div class="advantage-icon">🔒</div>
+                <div>隐私安全</div>
+            </div>
+            <div class="advantage">
+                <div class="advantage-icon">⚡</div>
+                <div>访问快速</div>
+            </div>
+        </div>
+
+        <div class="folder-path">
+            📁 部署文件夹位置：<br>
+            C:\Users\1\WorkBuddy\20260324224439\deploy\
+        </div>
+
+        <div class="steps">
+            <div class="step">
+                <div class="step-number">第1步</div>
+                <div class="step-title">注册Vercel账号</div>
+                <div class="step-description">
+                    访问 https://vercel.com，点击"Sign Up"注册账号<br>
+                    可以使用GitHub账号或邮箱注册
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">第2步</div>
+                <div class="step-title">上传deploy文件夹</div>
+                <div class="step-description">
+                    登录后点击"Add New..." → "Project"<br>
+                    点击"Import" → "Upload"<br>
+                    拖拽上面的deploy文件夹上传
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">第3步</div>
+                <div class="step-title">获取永久链接</div>
+                <div class="step-description">
+                    点击"Deploy"等待1-3分钟<br>
+                    部署完成后复制生成的链接<br>
+                    这个链接就是你的永久简历地址
+                </div>
+            </div>
+        </div>
+
+        <div class="button-group">
+            <button class="btn-primary" onclick="openVercel()">
+                <span>🚀 打开Vercel</span>
+            </button>
+            <button class="btn-secondary" onclick="openAdmin()">
+                <span>📝 编辑简历</span>
+            </button>
+            <button class="btn-secondary" onclick="openGuide()">
+                <span>📖 查看详细说明</span>
+            </button>
+        </div>
+
+        <div class="tips">
+            <h3>💡 提示</h3>
+            <ul>
+                <li>部署前请先用admin.html编辑好简历内容</li>
+                <li>上传的是整个deploy文件夹，不是单个文件</li>
+                <li>部署完成后可以生成二维码方便分享</li>
+                <li>如果需要更新内容，重新上传即可</li>
+                <li>链接格式：https://your-resume.vercel.app</li>
+            </ul>
+        </div>
+
+        <div class="success-box" id="successBox">
+            <h3>✅ 部署成功！</h3>
+            <p>现在你可以：</p>
+            <ul>
+                <li>复制链接发送给面试官</li>
+                <li>生成二维码方便分享</li>
+                <li>放在邮件签名中</li>
+                <li>随时在线更新内容</li>
+            </ul>
+            <p><strong>你的简历现在永久在线了！🎉</strong></p>
+        </div>
+    </div>
+
+    <script>
+        function openVercel() {
+            window.open('https://vercel.com', '_blank');
+        }
+
+        function openAdmin() {
+            window.open('admin.html', '_blank');
+        }
+
+        function openGuide() {
+            window.open('部署步骤.md', '_blank');
+        }
+
+        // 检测部署完成（模拟）
+        setTimeout(function() {
+            const hasDeployed = localStorage.getItem('resumeDeployed');
+            if (hasDeployed) {
+                document.getElementById('successBox').classList.add('show');
+            }
+        }, 1000);
+    </script>
+</body>
+</html>

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>简历编辑器 - 后台管理</title>
+    <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="admin-nav">
+        <div class="nav-header">
+            <h1><i class="fas fa-cog"></i> 简历编辑器</h1>
+            <div class="nav-actions">
+                <button class="btn-preview" onclick="previewResume()">
+                    <i class="fas fa-eye"></i> 预览
+                </button>
+                <button class="btn-save" onclick="saveAll()">
+                    <i class="fas fa-save"></i> 保存
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主布局 -->
+    <div class="admin-layout">
+        <!-- 侧边栏 -->
+        <aside class="sidebar">
+            <div class="sidebar-menu">
+                <a href="#personal" class="menu-item active" data-section="personal">
+                    <i class="fas fa-user"></i> 个人信息
+                </a>
+                <a href="#experience" class="menu-item" data-section="experience">
+                    <i class="fas fa-briefcase"></i> 工作经历
+                </a>
+                <a href="#education" class="menu-item" data-section="education">
+                    <i class="fas fa-graduation-cap"></i> 教育背景
+                </a>
+                <a href="#skills" class="menu-item" data-section="skills">
+                    <i class="fas fa-code"></i> 技能专长
+                </a>
+                <a href="#projects" class="menu-item" data-section="projects">
+                    <i class="fas fa-project-diagram"></i> 项目展示
+                </a>
+                <a href="#settings" class="menu-item" data-section="settings">
+                    <i class="fas fa-cog"></i> 设置
+                </a>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="auto-save-toggle">
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="auto-save" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                    <span>自动保存</span>
+                </div>
+                <button class="btn-reset" onclick="resetData()">
+                    <i class="fas fa-undo"></i> 重置数据
+                </button>
+            </div>
+        </aside>
+
+        <!-- 主内容区 -->
+        <main class="main-content">
+            <!-- 个人信息部分 -->
+            <section id="personal-section" class="content-section active">
+                <div class="section-header">
+                    <h2><i class="fas fa-user"></i> 个人信息</h2>
+                    <p>填写您的基本信息</p>
+                </div>
+
+                <div class="form-container">
+                    <div class="form-group avatar-upload">
+                        <label>头像</label>
+                        <div class="avatar-preview" id="admin-avatar-preview">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <input type="file" id="avatar-input" accept="image/*" style="display: none;">
+                        <button class="btn-upload" onclick="document.getElementById('avatar-input').click()">
+                            <i class="fas fa-upload"></i> 上传头像
+                        </button>
+                        <button class="btn-remove" onclick="removeAvatar()">
+                            <i class="fas fa-times"></i> 移除
+                        </button>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>姓名 *</label>
+                            <input type="text" id="personal-name" class="form-input" placeholder="请输入姓名">
+                        </div>
+                        <div class="form-group">
+                            <label>职位头衔 *</label>
+                            <input type="text" id="personal-title" class="form-input" placeholder="例如：高级软件工程师">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>邮箱 *</label>
+                            <input type="email" id="personal-email" class="form-input" placeholder="your@email.com">
+                        </div>
+                        <div class="form-group">
+                            <label>电话</label>
+                            <input type="tel" id="personal-phone" class="form-input" placeholder="+86 138 0000 0000">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>所在城市</label>
+                            <input type="text" id="personal-location" class="form-input" placeholder="例如：北京">
+                        </div>
+                        <div class="form-group">
+                            <label>微信号</label>
+                            <input type="text" id="personal-wechat" class="form-input" placeholder="微信号">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>LinkedIn</label>
+                        <input type="url" id="personal-linkedin" class="form-input" placeholder="https://linkedin.com/in/yourname">
+                    </div>
+
+                    <div class="form-group">
+                        <label>GitHub</label>
+                        <input type="url" id="personal-github" class="form-input" placeholder="https://github.com/yourname">
+                    </div>
+
+                    <div class="form-group">
+                        <label>个人简介</label>
+                        <textarea id="personal-description" class="form-textarea" rows="4" placeholder="简要介绍您的专业背景和职业目标..."></textarea>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 工作经历部分 -->
+            <section id="experience-section" class="content-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-briefcase"></i> 工作经历</h2>
+                    <p>添加您的工作经历</p>
+                </div>
+
+                <div class="list-container" id="experience-list">
+                    <!-- 工作经历列表将在这里动态生成 -->
+                </div>
+
+                <button class="btn-add" onclick="addExperience()">
+                    <i class="fas fa-plus"></i> 添加工作经历
+                </button>
+            </section>
+
+            <!-- 教育背景部分 -->
+            <section id="education-section" class="content-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-graduation-cap"></i> 教育背景</h2>
+                    <p>添加您的教育经历</p>
+                </div>
+
+                <div class="list-container" id="education-list">
+                    <!-- 教育背景列表将在这里动态生成 -->
+                </div>
+
+                <button class="btn-add" onclick="addEducation()">
+                    <i class="fas fa-plus"></i> 添加教育背景
+                </button>
+            </section>
+
+            <!-- 技能专长部分 -->
+            <section id="skills-section" class="content-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-code"></i> 技能专长</h2>
+                    <p>添加您的技能并设置熟练度</p>
+                </div>
+
+                <div class="list-container" id="skills-list">
+                    <!-- 技能列表将在这里动态生成 -->
+                </div>
+
+                <button class="btn-add" onclick="addSkill()">
+                    <i class="fas fa-plus"></i> 添加技能
+                </button>
+            </section>
+
+            <!-- 项目展示部分 -->
+            <section id="projects-section" class="content-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-project-diagram"></i> 项目展示</h2>
+                    <p>添加您的项目经验</p>
+                </div>
+
+                <div class="list-container" id="projects-list">
+                    <!-- 项目列表将在这里动态生成 -->
+                </div>
+
+                <button class="btn-add" onclick="addProject()">
+                    <i class="fas fa-plus"></i> 添加项目
+                </button>
+            </section>
+
+            <!-- 设置部分 -->
+            <section id="settings-section" class="content-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-cog"></i> 设置</h2>
+                    <p>管理您的简历数据</p>
+                </div>
+
+                <div class="settings-container">
+                    <div class="setting-item">
+                        <h3>数据管理</h3>
+                        <div class="setting-actions">
+                            <button class="btn-secondary" onclick="exportData()">
+                                <i class="fas fa-download"></i> 导出数据
+                            </button>
+                            <button class="btn-secondary" onclick="document.getElementById('import-input').click()">
+                                <i class="fas fa-upload"></i> 导入数据
+                            </button>
+                            <input type="file" id="import-input" accept=".json" style="display: none;" onchange="importData(event)">
+                        </div>
+                    </div>
+
+                    <div class="setting-item">
+                        <h3>危险操作</h3>
+                        <button class="btn-danger" onclick="resetData()">
+                            <i class="fas fa-trash"></i> 重置所有数据
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- 通知提示 -->
+    <div class="notification" id="notification"></div>
+
+    <!-- JavaScript -->
+    <script src="admin.js"></script>
+</body>
+</html>

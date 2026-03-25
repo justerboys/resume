@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的简历 - 专业在线简历</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <i class="fas fa-file-alt"></i>
+                我的简历
+            </div>
+            <div class="nav-actions">
+                <button class="nav-btn" onclick="window.open('admin.html', '_blank')">
+                    <i class="fas fa-edit"></i> 编辑简历
+                </button>
+                <button class="nav-btn primary" onclick="exportPDF()">
+                    <i class="fas fa-download"></i> 导出PDF
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主内容区域 -->
+    <main class="resume-container">
+        <!-- 头部区域 -->
+        <header class="resume-header">
+            <div class="header-content">
+                <div class="avatar-section">
+                    <div class="avatar" id="display-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                </div>
+                <div class="header-info">
+                    <h1 class="name" id="display-name">张三</h1>
+                    <p class="title" id="display-title">高级软件工程师</p>
+                    <p class="description" id="display-description">
+                        5年+全栈开发经验，专注于Web应用和移动应用开发
+                    </p>
+                </div>
+            </div>
+            
+            <!-- 联系信息 -->
+            <div class="contact-bar">
+                <div class="contact-item" id="contact-email-display">
+                    <i class="fas fa-envelope"></i>
+                    <span>zhangsan@email.com</span>
+                </div>
+                <div class="contact-item" id="contact-phone-display">
+                    <i class="fas fa-phone"></i>
+                    <span>+86 138 0000 0000</span>
+                </div>
+                <div class="contact-item" id="contact-location-display">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>北京</span>
+                </div>
+                <div class="contact-item" id="contact-linkedin-display">
+                    <i class="fab fa-linkedin"></i>
+                    <span>LinkedIn</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- 简历内容 -->
+        <div class="resume-content">
+            <!-- 左侧边栏 -->
+            <aside class="sidebar">
+                <!-- 技能专长 -->
+                <section class="sidebar-section skills-section">
+                    <h2 class="section-title">
+                        <i class="fas fa-code"></i> 技能专长
+                    </h2>
+                    <div class="skills-list" id="display-skills">
+                        <!-- 技能将在这里动态加载 -->
+                    </div>
+                </section>
+
+                <!-- 教育背景 -->
+                <section class="sidebar-section education-section">
+                    <h2 class="section-title">
+                        <i class="fas fa-graduation-cap"></i> 教育背景
+                    </h2>
+                    <div class="education-list" id="display-education">
+                        <!-- 教育经历将在这里动态加载 -->
+                    </div>
+                </section>
+
+                <!-- 语言能力 -->
+                <section class="sidebar-section languages-section">
+                    <h2 class="section-title">
+                        <i class="fas fa-language"></i> 语言能力
+                    </h2>
+                    <div class="languages-list">
+                        <div class="language-item">
+                            <span class="language-name">中文</span>
+                            <span class="language-level">母语</span>
+                        </div>
+                        <div class="language-item">
+                            <span class="language-name">英语</span>
+                            <span class="language-level">流利</span>
+                        </div>
+                    </div>
+                </section>
+            </aside>
+
+            <!-- 主内容区 -->
+            <div class="main-content">
+                <!-- 工作经历 -->
+                <section class="content-section experience-section">
+                    <h2 class="section-title">
+                        <i class="fas fa-briefcase"></i> 工作经历
+                    </h2>
+                    <div class="experience-list" id="display-experience">
+                        <!-- 工作经历将在这里动态加载 -->
+                    </div>
+                </section>
+
+                <!-- 项目展示 -->
+                <section class="content-section projects-section">
+                    <h2 class="section-title">
+                        <i class="fas fa-project-diagram"></i> 项目展示
+                    </h2>
+                    <div class="projects-list" id="display-projects">
+                        <!-- 项目将在这里动态加载 -->
+                    </div>
+                </section>
+
+                <!-- 证书奖项 -->
+                <section class="content-section certificates-section">
+                    <h2 class="section-title">
+                        <i class="fas fa-certificate"></i> 证书与奖项
+                    </h2>
+                    <div class="certificates-list">
+                        <div class="certificate-item">
+                            <div class="certificate-name">AWS认证解决方案架构师</div>
+                            <div class="certificate-date">2023年</div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <p>&copy; 2024 个人简历 | 使用在线简历编辑器制作</p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
